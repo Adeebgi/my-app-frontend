@@ -1,0 +1,18 @@
+/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+@layer base {
+  .post a {
+    color: #0069ff;
+  }
+}
+
+
+h1{
+
+    @apply text-6xl font-bold text-center leading-snug;
+}
+
+p{
+    @apply text-lg mb-5 leading-loose; 
+}

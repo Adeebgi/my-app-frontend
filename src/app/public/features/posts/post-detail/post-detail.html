@@ -1,0 +1,74 @@
+@if (post) {
+  <div class="min-s-screen items-start justify-center pt-8">
+  <h1 class="text-2xl font-bold text-left">
+    {{post.title}}
+  </h1>
+  </div>
+<!-- display category and created date  -->
+        <div class="flex justify-between mb-10">   
+       <p>Category: <a [routerLink]="['/categories', post.category.slug]"><strong>{{post.category.name}}</strong></a></p>
+        <P>Created Date: <strong>{{moment(post.createdAt).fromNow()}}</strong></P>
+        </div>
+
+          {{post.content}}
+
+    <!---- tags -->
+
+    <div class="mt-6">
+     <h2 class="text-2xl">
+        Tags
+     </h2>
+     
+       <div class="flex mt-5">
+
+      @for (tag of ['tag1','tag2','tag3','tag4','tag5']; track tag) {
+
+
+          <a [routerLink]="['/tags',tag]" class="bg-blue-500 text-white px-4 py-2 mr-2 rounded-md hover:bg-blue-600 transition-color duration-300">{{tag}}</a>
+      
+      }
+     
+    </div>
+
+        <!-- coment -->
+
+        <div class="mt-20 mb-4">
+            <h2 class="text-2x mb-10">Comments</h2>
+
+
+            <div class="flex mb -4">
+                <img class="w-10 h-10 rounded-full mr-4" src="https://static.thenounproject.com/png/chat-icon-1802277-512.png" />
+
+                <textarea name="" id="" class="w-full h-[200pxl] border-solid border-[2px]
+                 bg-amber-50 broder-gray-400 rounded-md p-4 outline-none" placeholder="Enter your comment..."></textarea>
+            </div>
+        </div>
+
+
+        <button class="bg-blue-500 text-white px-4 py-2 mb-4 rounded-md hover:bg-blue-600 transition-colors duration-300 float-right"> Publish
+        
+        </button>
+
+        @for (item of [1,2,3,4,5,6]; track item) {
+
+             <div class="flex w-full mt-10" >
+
+            <div>
+                <img class="w-10 h-10 rounded-full mr-4" src="https://static.thenounproject.com/png/chat-icon-1802277-512.png" />
+
+            </div>
+            <div class=" border-[1px] border-solid border-gray-300 grow p-4 rounded-2xl">
+                <div class="font-bold">JOHN DOE</div>
+                 <div class="text-gray-500 mb-4">Nove 21, 2026</div>
+                 <div>This is very meaningful and useful information</div>
+            </div>
+
+        </div>
+
+        }
+
+       
+
+</div>
+
+}
