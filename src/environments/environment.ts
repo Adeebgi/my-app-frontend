@@ -1,3 +1,3 @@
 export const environment = {
-    BACKEND_API_URL: 'https://sayedlearningcenter-api-f2c5b8dea8avd4b2.swedencentral-01.azurewebsites.net'
+    BACKEND_API_URL: 'https://my-app-backend-bnfqggecbje5ecgm.swedencentral-01.azurewebsites.net'
 };
