@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal  } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { PostService } from '../../../../core/services/post.service';
 import { IPost } from '../../../../core/interfaces/models/post.model.interface';
@@ -19,14 +19,14 @@ export class PostDetail {
   route = inject (ActivatedRoute);
   postService = inject(PostService)
 
-  post? : IPost
+ post = signal<IPost | undefined>(undefined);
 
   constructor(){
     this.route.params.subscribe((params)=>{
 
       this.postService.getPostBySlug(params['slug']).subscribe((data)=> {
 
-        this.post = data;
+         this.post.set(data);
       })
 
     })

@@ -1,16 +1,29 @@
-@if (post) {
+@if (post(); as postData) {
   <div class="min-s-screen items-start justify-center pt-8">
-  <h1 class="text-2xl font-bold text-left">
-    {{post.title}}
-  </h1>
+    <h1 class="text-2xl font-bold text-left">
+      {{ postData.title }}
+    </h1>
   </div>
-<!-- display category and created date  -->
-        <div class="flex justify-between mb-10">   
-       <p>Category: <a [routerLink]="['/categories', post.category.slug]"><strong>{{post.category.name}}</strong></a></p>
-        <P>Created Date: <strong>{{moment(post.createdAt).fromNow()}}</strong></P>
-        </div>
 
-          {{post.content}}
+  <!-- display category and created date -->
+  <div class="flex justify-between mb-10">
+    <p>
+      Category:
+      <a [routerLink]="['/categories', postData.category.slug]">
+        <strong>{{ postData.category.name }}</strong>
+      </a>
+    </p>
+    <p>
+      Created Date:
+      <strong>{{ moment(postData.createdAt).fromNow() }}</strong>
+    </p>
+  </div>
+
+  <div>
+    {{ postData.content }}
+  </div>
+
+
 
     <!---- tags -->
 
