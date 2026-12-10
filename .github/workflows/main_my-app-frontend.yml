@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # Docs for the Azure Web Apps Deploy action: https://github.com/Azure/webapps-deploy
 # More GitHub Actions for Azure: https://github.com/Azure/actions
 
@@ -14,57 +14,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: read #This is required for actions/checkout
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Node.js version
-        uses: actions/setup-node@v3
-        with:
-          node-version: '26'
-
-      - name: npm install, build, and test
-        run: |
-          npm install
-          npm run build --if-present
-          npm run test --if-present
-
-      - name: Upload artifact for deployment job
-        uses: actions/upload-artifact@v4
-        with:
-          name: node-app
-          path: .
-
-  deploy:
-    runs-on: ubuntu-latest
-    needs: build
-    permissions:
-      id-token: write #This is required for requesting the JWT
-      contents: read #This is required for actions/checkout
-
-    steps:
-      - name: Download artifact from build job
-        uses: actions/download-artifact@v4
-        with:
-          name: node-app
-=======
-# Docs for the Azure Web Apps Deploy action: https://github.com/Azure/webapps-deploy
-# More GitHub Actions for Azure: https://github.com/Azure/actions
-
-name: Build and deploy Node.js app to Azure Web App - my-app-frontend
-
-on:
-  push:
-    branches:
-      - 'main'
-  workflow_dispatch:
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read #This is required for actions/checkout
+      contents: read # This is required for actions/checkout
 
     steps:
       - uses: actions/checkout@v4
@@ -78,7 +28,6 @@ jobs:
         run: |
           npm install
           npm run build --if-present
-        
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
@@ -90,20 +39,18 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     permissions:
-      id-token: write #This is required for requesting the JWT
-      contents: read #This is required for actions/checkout
+      id-token: write # This is required for requesting the JWT
+      contents: read # This is required for actions/checkout
 
     steps:
       - name: Download artifact from build job
         uses: actions/download-artifact@v4
         with:
           name: node-app
->>>>>>> ea39ee4 (Updating the YAML name and App name)
       
       - name: Login to Azure
         uses: azure/login@v2
         with:
-<<<<<<< HEAD
           client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_56F5BC36700A4E8A98B8A693BA92EB23 }}
           tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_AD9E39C99D404BB18C50541C766B5E29 }}
           subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_58745A57D39843A4BCCD9121FA3BA4C0 }}
@@ -115,17 +62,3 @@ jobs:
           app-name: 'my-app-frontend'
           slot-name: 'Production'
           package: .
-=======
-          client-id: "3d03a1a9-a3ec-4e36-ab80-34cb316f3b05"
-          tenant-id: "da90653e-1e02-4208-b68a-6224891bea63"
-          subscription-id: "7efdfd91-7aa8-41a5-b35c-395bff907ee6"
-
-      - name: 'Deploy to Azure Web App'
-        id: deploy-to-webapp
-        uses: azure/webapps-deploy@v3
-        with:
-          app-name: 'my-app-frontend'
-          slot-name: 'Production'
-          package: .
->>>>>>> ea39ee4 (Updating the YAML name and App name)
-          
